@@ -4,6 +4,27 @@ Written 2026-12-28, against commit `3de1b96` (identical to nso-ds at that time).
 Planning only: nothing was compiled, and the game's own files were not available.
 Items marked **(check)** are inferred from code or file names and still need confirming.
 
+## Status: paused (2026-12-28)
+
+A native 3DS port already exists: [Mirezepam/needy-girl-overdose-3ds-rom](https://github.com/Mirezepam/needy-girl-overdose-3ds-rom).
+Try it before doing any work here. It was reviewed at commit `86e1fa6` by reading the code and
+screenshots only; it was not built or run.
+
+- **Rendering:** native 400x240 / 320x240, room at 1:1 (348x227), nearest-pixel sprites. Video is smoothed.
+- **Approach:** C engine with citro2d, plus the game's C# translated to Lua by a tool.
+- **Gaps:** shader effects are simple overlays and slow fades switch off at once; Spanish, English and
+  Japanese only; no measured speed for the original 3DS found.
+- **Licence:** none, so publishing a modified version needs the author's permission. Its git history still
+  contains translated game code, which a fork would copy.
+- **Builds:** use the "engine only" ones with data from your own Steam copy. The "full" ones contain game content.
+
+Next steps:
+
+1. Test the engine-only build on a real console: sharpness, speed, one full ending.
+2. If it is good, ask the author for a licence and contribute there. Better effects are the clearest gap;
+   the MIT-licensed `ngo/source/efeitos.c` could help.
+3. Resume the plan below only if that port disappoints or permission is refused.
+
 ## Decisions
 
 - Native rendering at 400x240 / 320x240. No stretched 256x192 image, not even as an option.
@@ -43,7 +64,7 @@ The first group is not all waste: many of those functions mix game logic with dr
 - The generators say the game's icons are pixel art stored at double size
   (`reduz.py`: "os arquivos do jogo sao pixel art no dobro"). Halving with NEAREST gives the exact art.
 - The room background is named `bg_stream_696x454`; sibling files are `348x227`. At 348x227 the room
-  would fit the 400x240 top screen 1:1. The DS port had to shrink it. **(check)**
+  would fit the 400x240 top screen 1:1. The DS port had to shrink it. The existing 3DS port uses this size.
 - 518x390 art halves to 259x195 and would also fit either screen. **(check)**
 - The transformation frames are 360x270 in the game: too tall for 240, so crop or reduce. **(check)**
 - The full desktop is 1920x1080, so it does not fit. Its windows need a new layout on two screens.

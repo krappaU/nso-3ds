@@ -3,7 +3,7 @@
 Native Nintendo 3DS port of NEEDY STREAMER OVERLOAD (NEEDY GIRL OVERDOSE), forked from
 [Tonbarbos/nso-ds](https://github.com/Tonbarbos/nso-ds), a Nintendo DS port written in C with BlocksDS.
 
-**Status:** planning. The repository still holds the unmodified DS port; no 3DS code exists yet.
+**Status:** paused, because another native 3DS port already exists (see HANDOUT.md). The repository still holds the unmodified DS port; no 3DS code exists yet.
 Current state, findings and next steps are in [HANDOUT.md](HANDOUT.md). Read it before starting work.
 
 ## Rules
